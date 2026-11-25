@@ -1,0 +1,41 @@
+text,label
+"Why did you take another payment after my free trial ended?",billing
+"It's been two weeks and I still haven't received my refund.",billing
+"A ten-minute journey cost me nearly twenty dollars.",billing
+"I couldn't even start the rental but money was taken from my card.",billing
+"My promotional code was accepted but I paid the full amount.",billing
+"There's an unknown transaction from your company on my bank statement.",billing
+"Could you send me a corrected receipt for yesterday's payment?",billing
+"I wasn't expecting my membership to renew automatically this morning.",billing
+"Your system charged me for an extra hour while I was having lunch.",billing
+"Why is there a cancelation fee on my bill?",billing
+"The handle grips keep rotating while I'm cycling.",bike_fault
+"One of the pedals feels extremely loose.",bike_fault
+"The bicycle makes a grinding noise whenever I pedal uphill.",bike_fault
+"I noticed a crack in the frame and decided not to continue my trip.",bike_fault
+"The back wheel barely turns.",bike_fault
+"There's something wrong with the front suspension.",bike_fault
+"The handelbars shake badly when I pick up speed.",bike_fault
+"Water seems to have damaged the electronic display on my bicycle.",bike_fault
+"The saddle is torn and the metal underneath is exposed.",bike_fault
+"I tried several times to stop the bicycle but the brake lever hardly responded.",bike_fault
+"All the parking spaces near my office were occupied.",station
+"The rental machine isn't responding to any buttons.",station
+"Could you install a pickup point closer to the hospital?",station
+"The map showed available bicycles but the entire parking area was empty.",station
+"The docking mechanism won't secure my bicycle.",station
+"Your pickup location on King Street appears to be closed.",station
+"The QR scanner at the rental point isnt working.",station
+"Three docking spaces are blocked by construction equipment.",station
+"I returned my bicycle to the rack but the confirmation sound never came.",station
+"The information screen at the pickup point is completely blank.",station
+"I can't remember which email I registered with.",account
+"How can I update my personal details?",account
+"My new mobile number won't save in the profile settings.",account
+"I need to recover access to my old membership.",account
+"Can I temporarily suspend my subscription during the winter?",account
+"The verification message keeps going to my previous phone number.",account
+"My passwrod works on the website but not on the mobile application.",account
+"Is there a way to download the personal information you have about me?",account
+"I accidentally created two profiles and would like to combine them.",account
+"My university membership is no longer visible after I updated the application.",account

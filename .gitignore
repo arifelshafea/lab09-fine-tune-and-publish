@@ -1,0 +1,37 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Testing and linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+
+# Local secrets and credentials
+.env
+.env.*
+*.token
+
+# Saved model weights and training checkpoints
+model/
+checkpoints/
+
+# Local Hugging Face caches
+.cache/
+.huggingface/
+
+# Temporary files
+*.tmp
+*.log

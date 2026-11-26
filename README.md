@@ -429,3 +429,11 @@ python -m pytest
 
 Human review and evaluation on actual customer messages
 are recommended before operational deployment.
+
+**AI Use Declaration**
+
+ChatGPT was used to assist with identifying and correcting
+coding errors, clarifying technical concepts, and improving
+the clarity of written explanations. I reviewed the code,
+executed the experiments, verified the results, and take
+responsibility for the final submission.

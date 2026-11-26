@@ -20,6 +20,7 @@ from finetune import (
 )
 from prepare import SPLIT_SEED, sample_training_data, split_data
 from run_experiments import sample_fingerprint, validate_results
+from share import save_model, write_model_card
 from tickets_data import LABELS
 
 # Define the final configuration selected using validation only.
@@ -189,13 +190,7 @@ def main():
     own_messages = load_own_messages()
 
     # Save the exact selected model and its tokenizer.
-    model.save_pretrained(
-        MODEL_DIR,
-        safe_serialization=True,
-    )
-
-    tokenizer.save_pretrained(MODEL_DIR)
-
+    save_model(model, tokenizer, MODEL_DIR)
     print("\nSelected model saved to:", MODEL_DIR)
 
     test_results = {}
@@ -270,6 +265,11 @@ def main():
     with FINAL_RESULTS_PATH.open("w", encoding="utf-8") as file:
         json.dump(final_results, file, indent=2)
         file.write("\n")
+
+    # Generate the model card using the final evaluation results.
+    card_path = write_model_card(final_results, MODEL_DIR)
+
+    print("\nModel card saved to:", card_path)
 
     # Display the final evaluation results.
     display_results(

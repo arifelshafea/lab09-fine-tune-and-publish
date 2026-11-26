@@ -1,5 +1,6 @@
 """Run fair baseline and DistilBERT classification experiments."""
 
+import argparse
 import gc
 import hashlib
 import time
@@ -145,7 +146,7 @@ def validate_results(results: pd.DataFrame) -> None:
 
 
 # Run the full validation experiment grid.
-def main():
+def run_validation_experiments():
     start_time = time.perf_counter()
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -324,6 +325,56 @@ def main():
     print("\nSUCCESS: Complete validation experiment grid passed!")
 
 
-# Run the experiment grid when executed directly.
+# Coordinate the complete reproducible experiment workflow.
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run the Lakeshore Ticket Sorter experiments."
+    )
+
+    parser.add_argument(
+        "--validation-only",
+        action="store_true",
+        help="Run only the validation experiment grid.",
+    )
+
+    args = parser.parse_args()
+
+    # Allow the validation grid to run independently.
+    if args.validation_only:
+        run_validation_experiments()
+        return
+
+    # Import these functions here to avoid circular imports.
+    from final_evaluation import main as run_final_evaluation
+    from tune_settings import main as run_tuning
+
+    # Stage 1: Reproduce validation-based hyperparameter tuning.
+    print("\n" + "=" * 60)
+    print("STAGE 1: HYPERPARAMETER TUNING")
+    print("=" * 60)
+
+    run_tuning()
+
+    # Stage 2: Reproduce all validation experiments.
+    print("\n" + "=" * 60)
+    print("STAGE 2: VALIDATION EXPERIMENT GRID")
+    print("=" * 60)
+
+    run_validation_experiments()
+
+    # Stage 3: Reproduce the fixed final evaluation.
+    print("\n" + "=" * 60)
+    print("STAGE 3: FINAL HELD-OUT EVALUATION")
+    print("=" * 60)
+
+    run_final_evaluation()
+
+    # Confirm completion of the entire workflow.
+    print("\n" + "=" * 60)
+    print("SUCCESS: Complete reproducibility workflow finished!")
+    print("=" * 60)
+
+
+# Execute the experiment workflow when run directly.
 if __name__ == "__main__":
     main()
